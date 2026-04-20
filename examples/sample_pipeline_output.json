@@ -1,0 +1,46 @@
+{
+  "document_id": "doc_001",
+  "pipeline_status": "processed",
+  "pipeline_stages": [
+    "document_parsing",
+    "ocr_extraction",
+    "text_cleaning",
+    "translation_via_api",
+    "normalization",
+    "chunking",
+    "vectorization_ready"
+  ],
+  "stage_outputs": {
+    "ocr_extraction": {
+      "status": "success",
+      "text_quality": "medium",
+      "note": "Извлечение прошло с шумом, потребовалась последующая очистка текста."
+    },
+    "text_cleaning": {
+      "status": "success",
+      "normalized_text_preview": "Warnung: Das Gerät darf nicht in feuchter Umgebung betrieben werden. Die Stromversorgung muss vor jeder Wartung getrennt werden."
+    },
+    "translation_via_api": {
+      "status": "success",
+      "translated_text_preview": "Предупреждение: устройство нельзя использовать во влажной среде. Перед любым обслуживанием необходимо отключить питание."
+    },
+    "chunking": {
+      "status": "success",
+      "chunk_count": 2,
+      "chunking_goal": "подготовка документа к embeddings и retrieval"
+    }
+  },
+  "final_output": {
+    "embedding_ready": true,
+    "retrieval_ready": true,
+    "product_meaning": "Документ прошёл полный путь от сырого шумного источника до AI-ready корпуса."
+  },
+  "why_this_pipeline_matters": {
+    "engineering_logic": [
+      "Плохой OCR ухудшает качество downstream retrieval.",
+      "Нормализация и перевод важны для единой retrieval-среды.",
+      "Vector-ready корпус — это не побочный эффект, а отдельная инженерная цель."
+    ],
+    "ai_context": "Качество RAG и AI-ответов определяется не только моделью, но и качеством подготовки данных."
+  }
+}

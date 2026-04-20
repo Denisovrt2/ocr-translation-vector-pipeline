@@ -1,0 +1,13 @@
+{
+  "document_id": "doc_001",
+  "source_type": "scanned_pdf",
+  "source_language": "de",
+  "document_category": "technical_manual_fragment",
+  "raw_input_characteristics": {
+    "has_scan_noise": true,
+    "has_layout_distortion": true,
+    "requires_ocr": true,
+    "requires_translation": true
+  },
+  "raw_text_preview": "Warnung: Das Gerat darf nicht in feuchter Umgebung betrieben werden. Die Stromversorgung muss vor jeder Wartung getrennt werden."
+}
