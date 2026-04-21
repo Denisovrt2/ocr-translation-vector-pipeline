@@ -91,3 +91,25 @@ Pipeline строится как последовательность стади
 - corpus preparation
 
 Этот проект — пример такого подхода на задаче OCR / translation / vector-ready preprocessing.
+
+## Ключевой инженерный артефакт
+
+В репозитории добавлен публичный demo-фрагмент ingestion pipeline:
+
+`src/pipeline/pipeline_demo.py`
+
+Этот файл показывает, что подготовка корпуса для AI / RAG / retrieval начинается не с модели, а с data pipeline:
+
+- извлечение текста
+- OCR-слой для сложных источников
+- очистка текста
+- перевод через API
+- нормализация
+- чанкинг
+- подготовка к vectorization
+
+Ключевая идея:
+**качество downstream AI-системы определяется не только моделью, но и качеством ingestion pipeline до неё.**
+
+Именно поэтому этот проект показывает не “чат поверх документов”, а инженерный контур:
+raw source → OCR / extraction → cleaning → translation → chunking → vector-ready output
